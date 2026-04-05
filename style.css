@@ -1,0 +1,220 @@
+:root {
+  --menu-height: 75px;
+  --primary-color: #f5ff6b;
+  --secondary-color: #4ecdc4;
+  --background-color: #2c3e50;
+  --text-color: #ecf0f1;
+  --border-color: #34495e;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  padding: 0;
+  margin: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  font-family: 'Arial', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+#mazeContainer {
+  transition: opacity 1s linear;
+  top: var(--menu-height);
+  opacity: 0;
+  display: inline-block;
+  background-color: rgba(0, 0, 0, 0.5);
+  margin: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+#mazeContainer #mazeCanvas {
+  margin: 0;
+  display: block;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+}
+
+input,
+select {
+  transition: all 0.3s ease;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  height: 50px;
+  width: 160px;
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  color: rgb(0, 0, 0);
+  display: inline-block;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+input:hover,
+select:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+input:active,
+select:active {
+  transform: translateY(0);
+  font-weight: bold;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(228, 255, 107, 0.5);
+}
+
+.custom-select {
+  display: inline-block;
+  position: relative;
+}
+
+.custom-select select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAh0lEQVQ4T93TMQrCUAzG8V9x8QziiYSuXdzFC7h4AcELOPQAdXYovZCHEATlgQV5GFTe1ozJlz/kS1IpjKqw3wQBVyy++JI0y1GTe7DCBbMAckeNIQKk/BanALBB+16LtnDELoMcsM/BESDlz2heDR3WePwKSLo5eoxz3z6NNcFD+vu3ij14Aqz/DxGbKB7CAAAAAElFTkSuQmCC');
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  padding-right: 40px;
+}
+
+#Message-Container {
+  visibility: hidden;
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 10;
+  backdrop-filter: blur(5px);
+}
+
+#Message-Container #message {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  width: 350px;
+  height: 250px;
+  position: relative;
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: popIn 0.3s ease-out;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+#page {
+  font-family: 'Roboto', sans-serif;
+  text-align: center;
+  height: auto;
+  width: auto;
+  margin: auto;
+}
+
+#page #menu {
+  margin: auto;
+  padding: 20px;
+  height: var(--menu-height);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+#page #view {
+  position: absolute;
+  top: var(--menu-height);
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  touch-action: none;
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2px 0;
+  background: rgba(0, 0, 0, 0.041);
+  color: var(--text-color);
+  text-align: center;
+  font-size: 11px;
+  z-index: 5;
+}
+
+.border {
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+}
+
+#gradient {
+  z-index: -1;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(-45deg, #cbff6b, #4ecdc4, #45b7d1, #96ceb4);
+  background-size: 400% 400%;
+  animation: Gradient 15s ease infinite;
+}
+
+@keyframes Gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  #page #menu {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  input, select {
+    width: 140px;
+    height: 45px;
+    font-size: 14px;
+  }
+
+  #Message-Container #message {
+    width: 280px;
+    height: 200px;
+    padding: 20px;
+  }
+}
